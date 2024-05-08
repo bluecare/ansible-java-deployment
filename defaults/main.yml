@@ -115,11 +115,17 @@ deploy_service_has_prestart_script: False
 # If true, use deploy_service_poststart_script to run every time after the service is (re-)started
 deploy_service_has_poststart_script: False
 
+# If true, use deploy_service_path_modification to modify the PATH variable
+service_has_path_modification: False
+
 # Shell script to run if deploy_service_has_prestart_script is true
 deploy_service_prestart_script: ""
 
 # Shell script to run if deploy_service_has_poststart_script is true
 deploy_service_poststart_script: ""
+
+# Shell script to modify the PATH variable
+service_path_modification: ""
 
 # The shell command used by the service to start your application
 deploy_service_start_command: "bin/{{ deploy_app_name }}"
