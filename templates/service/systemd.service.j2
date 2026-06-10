@@ -22,6 +22,9 @@ After=multi-user.target
 [Service]
 Type=simple
 Restart=on-failure
+{% if deploy_service_environment_file | length > 0 %}
+EnvironmentFile={{ deploy_service_environment_file }}
+{% endif %}
 {% if (deploy_log_stdout == True or deploy_log_stderr == True) and service_has_path_modification == True %}
 ExecStart=/bin/sh -c "{{ service_path_modification }} exec {{ deploy_dir_app }}/{{ deploy_service_start_command }} {% if deploy_log_stdout == True %}1>> {{ deploy_log_stdout_path }}{% endif %} {% if deploy_log_stderr == True %}2>> {{ deploy_log_stderr_path }}{% endif %}"
 {% elif deploy_log_stdout == True or deploy_log_stderr == True %}

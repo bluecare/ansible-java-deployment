@@ -127,6 +127,10 @@ deploy_service_poststart_script: ""
 # Shell script to modify the PATH variable
 service_path_modification: ""
 
+# Absolute path of an environment file on the target host to add as an EnvironmentFile directive to the systemd
+# service (e.g. "{{ deploy_dir_config }}/environment"). Leave empty to skip.
+deploy_service_environment_file: ""
+
 # The shell command used by the service to start your application
 deploy_service_start_command: "bin/{{ deploy_app_name }}"
 

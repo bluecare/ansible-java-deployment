@@ -81,6 +81,11 @@ eploy_service_type` variable. If not configured, we'll
 chose the default service wrapper for the target system. Set `deploy_service_type: "none"` to do nothing and start the 
 deployed app on your own. See [defaults](defaults/main.yml) for config reference.
 
+When using `systemd`, the service can read environment variables from a file via the `EnvironmentFile` directive. 
+Point `deploy_service_environment_file` to the file on the target host (e.g. `"{{ deploy_dir_config }}/environment"`). 
+The file itself is not created by this role, deploy it e.g. via `deploy_additional_templates` (see below). The service 
+fails to start if the file is missing.
+
 
 ### Deploy Additional Files
 
